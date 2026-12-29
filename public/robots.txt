@@ -1,0 +1,8 @@
+# Balaji Properties
+# Replace the sitemap host with the live domain before launch.
+User-agent: *
+Allow: /
+Disallow: /privacy
+Disallow: /terms
+
+Sitemap: https://balaji-properties.example/sitemap.xml
