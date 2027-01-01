@@ -3,7 +3,11 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button, ButtonAnchor } from '@/components/ui/Button'
 import { LeadForm } from '@/components/leads/LeadForm'
 import { useLeadModal } from '@/components/leads/LeadModalProvider'
+<<<<<<< HEAD
 import { addressLines, site, whatsappHref } from '@/lib/site'
+=======
+import { site, whatsappHref } from '@/lib/site'
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 
 export function ContactSection() {
   const { openLeadModal } = useLeadModal()
@@ -25,6 +29,7 @@ export function ContactSection() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.18em] text-muted">Phone</dt>
                 <dd className="mt-1 text-ink">
+<<<<<<< HEAD
                   {site.phone.placeholder ? (
                     <>
                       {site.phone.display} <span className="text-[11px] text-muted">(placeholder)</span>
@@ -34,6 +39,9 @@ export function ContactSection() {
                       {site.phone.display}
                     </a>
                   )}
+=======
+                  {site.phone.display} <span className="text-[11px] text-muted">(placeholder)</span>
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
                 </dd>
               </div>
             </div>
@@ -42,6 +50,7 @@ export function ContactSection() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.18em] text-muted">Email</dt>
                 <dd className="mt-1 text-ink">
+<<<<<<< HEAD
                   {site.email.placeholder ? (
                     <>
                       {site.email.display} <span className="text-[11px] text-muted">(placeholder)</span>
@@ -49,6 +58,9 @@ export function ContactSection() {
                   ) : (
                     site.email.display
                   )}
+=======
+                  {site.email.display} <span className="text-[11px] text-muted">(placeholder)</span>
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
                 </dd>
               </div>
             </div>
@@ -64,7 +76,11 @@ export function ContactSection() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.18em] text-muted">Office</dt>
                 <dd className="mt-1 leading-relaxed text-ink">
+<<<<<<< HEAD
                   {addressLines.map((line) => (
+=======
+                  {site.address.lines.map((line) => (
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
                     <span key={line} className="block">
                       {line}
                     </span>

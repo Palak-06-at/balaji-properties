@@ -7,12 +7,20 @@ placeholder on the page, or absent on purpose.
 
 | Field | Current value | Where it shows |
 | --- | --- | --- |
+<<<<<<< HEAD
 | `phone.display` / `phone.href` | **set**: `+91 98991 88264` / `tel:+919899188264` | Navbar drawer, contact section, footer, enquiry handoff |
 | `whatsapp.display` / `whatsapp.number` | **set**: `+91 98991 88264` / `919899188264` | Every WhatsApp button and the enquiry handoff |
 | `email.display` | `hello@example.com` | Contact section, footer, privacy page |
 | `hours.display` | Monday to Sunday, 9:00 am to 9:00 pm | Contact section, footer |
 | `address.landmark` | `[Landmark to be added]` | Contact section, footer |
 | `address.pin` | `[PIN code to be added]` | Contact section, footer |
+=======
+| `phone.display` / `phone.href` | `+91 00000 00000` / `tel:+910000000000` | Navbar drawer, contact section, footer, thank-you copy |
+| `whatsapp.display` / `whatsapp.number` | `+91 00000 00000` / `910000000000` | WhatsApp buttons (until set, they open the enquiry form instead) |
+| `email.display` | `hello@example.com` | Contact section, footer, privacy page |
+| `hours.display` | Monday to Sunday, 9:00 am to 9:00 pm | Contact section, footer |
+| `address.lines` | Shop number and street to be added, Vasundhara, Ghaziabad 201012 | Contact section, footer |
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 | `map.embedUrl` | empty | A dashed "map placeholder" box |
 | `socials` | empty list | Footer says social profiles are not set up yet |
 
@@ -23,8 +31,12 @@ Each has `placeholder: true`. Set the real value and flip the flag; the
 
 - Years in business, number of deals, team size, client counts. The About
   section says they are not written until the business confirms them.
+<<<<<<< HEAD
 - Reviews. The section was removed on 1 January 2027 until real client reviews
   exist; nothing is written in its place and no quote is invented.
+=======
+- Testimonials. Three dashed slots say a review will appear once one is given.
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 - A logo file. The mark is drawn in SVG plus type; replace it with the real
   logo when there is one.
 - A street address on the structured data (`RealEstateAgent` JSON-LD), because

@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
+<<<<<<< HEAD
 import { site } from '@/lib/site'
+=======
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 
 type LegalProps = {
   title: string
@@ -78,7 +81,11 @@ export function PrivacyPage() {
         {
           heading: 'Your choices',
           body: [
+<<<<<<< HEAD
             `You can ask what we hold about you, ask for it to be corrected, or ask for it to be deleted. Contact ${site.phone.display} or [email address].`,
+=======
+            'You can ask what we hold about you, ask for it to be corrected, or ask for it to be deleted. Contact [phone number] or [email address].',
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
           ],
         },
         {

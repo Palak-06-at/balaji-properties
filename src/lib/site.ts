@@ -1,4 +1,5 @@
 /**
+<<<<<<< HEAD
  * Every business detail the site shows lives here, and nowhere else.
  *
  * Phone, WhatsApp, email, address, business hours and the map are all read from
@@ -9,6 +10,14 @@
  * business fact. Placeholder values are written to look like placeholders on
  * purpose, so the site never states something the business has not confirmed.
  * Replace the value, then set `placeholder: false`.
+=======
+ * Business details for Balaji Properties.
+ *
+ * IMPORTANT: anything with `placeholder: true` is NOT a verified business fact.
+ * It is written as an obvious placeholder on purpose, so the site never states
+ * something the business has not confirmed. Replace the value, then set
+ * `placeholder: false`, before the site goes live.
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
  */
 export const site = {
   name: 'Balaji Properties',
@@ -18,6 +27,7 @@ export const site = {
   country: 'India',
   countryCode: 'IN',
   serviceAreas: ['Vasundhara', 'Indirapuram', 'Raj Nagar Extension', 'Vaishali'],
+<<<<<<< HEAD
 
   phone: {
     /** Shown on the site. */
@@ -34,15 +44,31 @@ export const site = {
     placeholder: false,
   },
 
+=======
+  phone: {
+    display: '+91 00000 00000',
+    href: 'tel:+910000000000',
+    placeholder: true,
+  },
+  whatsapp: {
+    display: '+91 00000 00000',
+    number: '910000000000',
+    placeholder: true,
+  },
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
   email: {
     display: 'hello@example.com',
     placeholder: true,
   },
+<<<<<<< HEAD
 
+=======
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
   hours: {
     display: 'Monday to Sunday, 9:00 am to 9:00 pm',
     placeholder: true,
   },
+<<<<<<< HEAD
 
   address: {
     line1: '2b/666',
@@ -57,11 +83,18 @@ export const site = {
     placeholder: true,
   },
 
+=======
+  address: {
+    lines: ['Shop number and street to be added', 'Vasundhara, Ghaziabad, Uttar Pradesh 201012'],
+    placeholder: true,
+  },
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
   map: {
     /** Paste a Google Maps embed URL here to replace the map placeholder with a live map. */
     embedUrl: '',
     placeholder: true,
   },
+<<<<<<< HEAD
 
   socials: [] as Array<{ label: string; href: string }>,
 } as const
@@ -89,6 +122,11 @@ export const openPlaceholders: Array<{ label: string; value: string }> = [
   site.map.placeholder && { label: 'Google Maps embed', value: 'Not set, so the map area says so' },
 ].filter(Boolean) as Array<{ label: string; value: string }>
 
+=======
+  socials: [] as Array<{ label: string; href: string }>,
+} as const
+
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 export const placeholderNote = 'Placeholder, to be confirmed by the business.'
 
 /** Returns a wa.me link, or null while the WhatsApp number is still a placeholder. */

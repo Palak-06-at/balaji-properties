@@ -1,6 +1,9 @@
 import { insertLead, supabaseConfigured } from '@/lib/supabase'
+<<<<<<< HEAD
 import { localities } from '@/lib/localities'
 import { site } from '@/lib/site'
+=======
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 
 export type Interest = 'buy' | 'rent' | 'sell' | 'commercial'
 
@@ -252,6 +255,7 @@ export async function submitLead(submission: LeadSubmission): Promise<SubmitOutc
     window.clearTimeout(timeout)
   }
 }
+<<<<<<< HEAD
 
 /**
  * The enquiry as a WhatsApp message the owner can read and reply to.
@@ -288,3 +292,5 @@ export function leadWhatsAppHref(submission: LeadSubmission): string | null {
 
 /** Phone fallback shown whenever the WhatsApp handoff cannot happen. */
 export const callFallback = { display: site.phone.display, href: site.phone.href }
+=======
+>>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
