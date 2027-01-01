@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://balaji-properties.example with the live domain before launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://balaji-properties.example/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://balaji-properties.example/properties</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://balaji-properties.example/sell</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://balaji-properties.example/localities</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://balaji-properties.example/localities/vasundhara</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://balaji-properties.example/localities/indirapuram</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://balaji-properties.example/localities/raj-nagar-extension</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://balaji-properties.example/localities/vaishali</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://balaji-properties.example/about</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://balaji-properties.example/contact</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+</urlset>
