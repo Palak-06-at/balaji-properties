@@ -1,11 +1,6 @@
 import { useId, useMemo, useState } from 'react'
-<<<<<<< HEAD
 import { MessageCircle, Phone } from 'lucide-react'
 import { Button, ButtonAnchor } from '@/components/ui/Button'
-=======
-import { Check, Loader2, Phone } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 import { Field, Input, Select, Textarea } from '@/components/ui/Field'
 import { localities } from '@/lib/localities'
 import { budgetBands } from '@/lib/properties'
@@ -13,22 +8,15 @@ import { site } from '@/lib/site'
 import {
   emptyLead,
   interestLabels,
-<<<<<<< HEAD
   leadWhatsAppHref,
   leadsEndpointConfigured,
   markSubmitted,
-=======
-  leadsEndpointConfigured,
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
   submitLead,
   validateLead,
   type Interest,
   type LeadErrors,
   type LeadFields,
-<<<<<<< HEAD
   type LeadSubmission,
-=======
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 } from '@/lib/leads'
 import { cn } from '@/lib/cn'
 
@@ -43,11 +31,7 @@ type LeadFormProps = {
   onDone?: () => void
 }
 
-<<<<<<< HEAD
 type FormState = 'idle' | 'handoff' | 'blocked' | 'unavailable'
-=======
-type FormState = 'idle' | 'submitting' | 'success' | 'duplicate' | 'error' | 'not-configured'
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 
 export function LeadForm({
   source,
@@ -67,11 +51,7 @@ export function LeadForm({
   })
   const [errors, setErrors] = useState<LeadErrors>({})
   const [state, setState] = useState<FormState>('idle')
-<<<<<<< HEAD
   const [whatsappLink, setWhatsappLink] = useState('')
-=======
-  const [errorMessage, setErrorMessage] = useState('')
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
   const [touched, setTouched] = useState(false)
 
   const budgetOptions = useMemo(() => {
@@ -84,11 +64,7 @@ export function LeadForm({
     if (touched) setErrors((previous) => ({ ...previous, [key]: undefined }))
   }
 
-<<<<<<< HEAD
   const handleSubmit = (event: React.FormEvent) => {
-=======
-  const handleSubmit = async (event: React.FormEvent) => {
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
     event.preventDefault()
     setTouched(true)
     const nextErrors = validateLead(fields)
@@ -99,12 +75,7 @@ export function LeadForm({
       return
     }
 
-<<<<<<< HEAD
     const submission: LeadSubmission = {
-=======
-    setState('submitting')
-    const outcome = await submitLead({
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
       fields,
       source,
       propertySlug,
@@ -112,7 +83,6 @@ export function LeadForm({
       wantsSiteVisit: siteVisit,
       pageUrl: window.location.href,
       referrer: document.referrer,
-<<<<<<< HEAD
     }
 
     // The lead travels as a WhatsApp message the owner can reply to. If a lead
@@ -171,47 +141,6 @@ export function LeadForm({
         {onDone && (
           <div className="mt-6">
             <Button type="button" variant="quiet" onClick={onDone}>
-=======
-    })
-
-    if (outcome.status === 'ok') {
-      setState('success')
-      return
-    }
-    if (outcome.status === 'duplicate') {
-      setState('duplicate')
-      return
-    }
-    if (outcome.status === 'not-configured') {
-      setState('not-configured')
-      return
-    }
-    setErrorMessage(outcome.message)
-    setState('error')
-  }
-
-  if (state === 'success') {
-    return (
-      <div className="flex h-full flex-col justify-center py-6 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-light">
-          <Check size={26} strokeWidth={1.6} className="text-sage-deep" aria-hidden="true" />
-        </span>
-        <h3 className="mt-6 font-display text-[1.7rem] leading-tight text-ink">
-          Thank you, {fields.name.trim().split(' ')[0]}.
-        </h3>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-          Your enquiry has reached the Balaji Properties team. Someone will call you on{' '}
-          <span className="text-ink">{fields.phone.trim()}</span>
-          {fields.locality ? ` about ${localities.find((l) => l.slug === fields.locality)?.name ?? 'your area'}` : ''}{' '}
-          during business hours.
-        </p>
-        <p className="mx-auto mt-4 max-w-sm text-xs leading-relaxed text-muted">
-          If it is urgent, call {site.phone.display}.
-        </p>
-        {onDone && (
-          <div className="mt-8">
-            <Button type="button" variant="outline" onClick={onDone}>
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
               Close
             </Button>
           </div>
@@ -220,7 +149,6 @@ export function LeadForm({
     )
   }
 
-<<<<<<< HEAD
   if (state === 'unavailable') {
     return (
       <div className="flex h-full flex-col justify-center py-6">
@@ -237,63 +165,12 @@ export function LeadForm({
           <Button
             type="button"
             variant="quiet"
-=======
-  if (state === 'duplicate') {
-    return (
-      <div className="flex h-full flex-col justify-center py-6 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-light">
-          <Check size={26} strokeWidth={1.6} className="text-sage-deep" aria-hidden="true" />
-        </span>
-        <h3 className="mt-6 font-display text-[1.7rem] leading-tight text-ink">We already have this one</h3>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-          This number sent the same enquiry a few minutes ago, so it was not sent again. We will call you back on{' '}
-          <span className="text-ink">{fields.phone.trim()}</span>.
-        </p>
-        {onDone && (
-          <div className="mt-8">
-            <Button type="button" variant="outline" onClick={onDone}>
-              Close
-            </Button>
-          </div>
-        )}
-      </div>
-    )
-  }
-
-  if (state === 'not-configured' || state === 'error') {
-    return (
-      <div className="flex h-full flex-col justify-center py-6">
-        <h3 className="font-display text-[1.7rem] leading-tight text-ink">That did not send</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
-          {state === 'not-configured'
-            ? 'The enquiry form is built but it is not connected to a lead inbox yet, so nothing was stored. Rather than pretend it worked, here is the direct route.'
-            : `The form could not reach the server (${errorMessage}). Nothing was stored.`}
-        </p>
-        {!leadsEndpointConfigured && (
-          <p className="mt-3 border-l-2 border-sand pl-3 text-xs leading-relaxed text-muted">
-            Technical note for the site owner: set VITE_LEADS_ENDPOINT to a form service or API URL and rebuild.
-            See docs/leads-setup.md.
-          </p>
-        )}
-        <div className="mt-6 space-y-3">
-          <p className="flex items-center gap-2 text-sm text-ink">
-            <Phone size={15} strokeWidth={1.6} className="text-sage-dark" aria-hidden="true" />
-            Call {site.phone.display}
-          </p>
-          <Button
-            type="button"
-            variant="outline"
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
             onClick={() => {
               setState('idle')
               setTouched(false)
             }}
           >
-<<<<<<< HEAD
             Back to the form
-=======
-            Try the form again
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
           </Button>
         </div>
       </div>
@@ -477,27 +354,12 @@ export function LeadForm({
       </label>
 
       <div className="mt-6">
-<<<<<<< HEAD
         <Button type="submit" size="lg" className="w-full">
           Get a Free Property Consultation
         </Button>
         <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
           Opens WhatsApp with your enquiry written out. You press send, so the message comes from your number and
           the reply lands in the same chat.
-=======
-        <Button type="submit" size="lg" className="w-full" disabled={state === 'submitting'}>
-          {state === 'submitting' ? (
-            <>
-              <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-              Sending
-            </>
-          ) : (
-            'Get a Free Property Consultation'
-          )}
-        </Button>
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
-          Your information will only be used to respond to your property enquiry.
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
         </p>
       </div>
     </form>

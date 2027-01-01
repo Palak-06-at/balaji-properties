@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '@/components/layout/Logo'
-<<<<<<< HEAD
 import { addressLines, site } from '@/lib/site'
-=======
-import { site } from '@/lib/site'
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 import { localities } from '@/lib/localities'
 
 const quickLinks = [
@@ -72,7 +68,6 @@ export function Footer() {
               )}
             </li>
             <li>
-<<<<<<< HEAD
               {site.email.placeholder ? (
                 <span>
                   {site.email.display} <span className="text-[11px] text-muted/80">(placeholder)</span>
@@ -86,13 +81,6 @@ export function Footer() {
             <li>{site.hours.display}</li>
             <li className="leading-relaxed">
               {addressLines.map((line) => (
-=======
-              {site.email.display} <span className="text-[11px] text-muted/80">(placeholder)</span>
-            </li>
-            <li>{site.hours.display}</li>
-            <li className="leading-relaxed">
-              {site.address.lines.map((line) => (
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
                 <span key={line} className="block">
                   {line}
                 </span>
@@ -116,13 +104,8 @@ export function Footer() {
         </div>
         <div className="shell pb-6">
           <p className="text-[11px] leading-relaxed text-muted/80">
-<<<<<<< HEAD
             The email address, the exact office address and the business hours are shown as placeholders until the
             business confirms them. Property cards marked “Sample” are layout examples, not live inventory.
-=======
-            Phone, WhatsApp, email, address and business hours are shown as placeholders until the business
-            confirms them. Property cards marked “Sample” are layout examples, not live inventory.
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
           </p>
         </div>
       </div>

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-<<<<<<< HEAD
 import { MessageCircle, Phone } from 'lucide-react'
 import { Button, ButtonAnchor } from '@/components/ui/Button'
 import { Field, Input, Select, Textarea } from '@/components/ui/Field'
@@ -16,14 +15,6 @@ import {
   type LeadFields,
   type LeadSubmission,
 } from '@/lib/leads'
-=======
-import { Check, Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Field, Input, Select, Textarea } from '@/components/ui/Field'
-import { localities } from '@/lib/localities'
-import { budgetBands, propertyTypes } from '@/lib/properties'
-import { submitLead, validateLead, type LeadErrors, type LeadFields } from '@/lib/leads'
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 
 type SellFields = {
   ownerName: string
@@ -45,20 +36,13 @@ const empty: SellFields = {
   consent: false,
 }
 
-<<<<<<< HEAD
 type State = 'idle' | 'handoff' | 'blocked' | 'unavailable'
-=======
-type State = 'idle' | 'submitting' | 'success' | 'error' | 'not-configured'
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 
 export function SellForm() {
   const [fields, setFields] = useState<SellFields>(empty)
   const [errors, setErrors] = useState<Partial<Record<keyof SellFields, string>>>({})
   const [state, setState] = useState<State>('idle')
-<<<<<<< HEAD
   const [whatsappLink, setWhatsappLink] = useState('')
-=======
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
   const [touched, setTouched] = useState(false)
 
   const update = <K extends keyof SellFields>(key: K, value: SellFields[K]) => {
@@ -87,23 +71,14 @@ export function SellForm() {
     return next
   }
 
-<<<<<<< HEAD
   const handleSubmit = (event: React.FormEvent) => {
-=======
-  const handleSubmit = async (event: React.FormEvent) => {
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
     event.preventDefault()
     setTouched(true)
     const nextErrors = validate()
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-<<<<<<< HEAD
     const submission: LeadSubmission = {
-=======
-    setState('submitting')
-    const outcome = await submitLead({
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
       fields: {
         name: fields.ownerName,
         phone: fields.phone,
@@ -118,7 +93,6 @@ export function SellForm() {
       pageUrl: window.location.href,
       referrer: document.referrer,
       extra: { propertyType: fields.propertyType, form: 'sell-your-property' },
-<<<<<<< HEAD
     }
 
     markSubmitted(submission)
@@ -164,31 +138,10 @@ export function SellForm() {
             Call {site.phone.display}
           </ButtonAnchor>
         </div>
-=======
-    })
-
-    if (outcome.status === 'ok' || outcome.status === 'duplicate') setState('success')
-    else if (outcome.status === 'not-configured') setState('not-configured')
-    else setState('error')
-  }
-
-  if (state === 'success') {
-    return (
-      <div className="border border-line bg-white p-8 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-light">
-          <Check size={26} strokeWidth={1.6} className="text-sage-deep" aria-hidden="true" />
-        </span>
-        <h3 className="mt-6 font-display text-2xl text-ink">Thank you, {fields.ownerName.trim().split(' ')[0]}.</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
-          We have your property details. Someone will call you on {fields.phone.trim()} to ask a few questions
-          before any visit is arranged.
-        </p>
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
       </div>
     )
   }
 
-<<<<<<< HEAD
   if (state === 'unavailable') {
     return (
       <div className="border border-line bg-white p-8">
@@ -205,20 +158,6 @@ export function SellForm() {
             Back to the form
           </Button>
         </div>
-=======
-  if (state === 'not-configured' || state === 'error') {
-    return (
-      <div className="border border-line bg-white p-8">
-        <h3 className="font-display text-2xl text-ink">That did not send</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
-          {state === 'not-configured'
-            ? 'The form is built but no lead inbox is connected yet, so nothing was stored. Please call the office instead.'
-            : 'The form could not reach the server, so nothing was stored. Please call the office instead.'}
-        </p>
-        <Button type="button" variant="outline" className="mt-5" onClick={() => setState('idle')}>
-          Try again
-        </Button>
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
       </div>
     )
   }
@@ -298,27 +237,12 @@ export function SellForm() {
         </span>
       </label>
 
-<<<<<<< HEAD
       <Button type="submit" size="lg" className="mt-6 w-full">
         List Your Property
       </Button>
       <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
         Opens WhatsApp with your property details written out. You press send, so the message comes from your
         number. Nothing is listed without your approval.
-=======
-      <Button type="submit" size="lg" className="mt-6 w-full" disabled={state === 'submitting'}>
-        {state === 'submitting' ? (
-          <>
-            <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-            Sending
-          </>
-        ) : (
-          'List Your Property'
-        )}
-      </Button>
-      <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
-        Your details are used only to discuss this property. Nothing is listed without your approval.
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
       </p>
     </form>
   )

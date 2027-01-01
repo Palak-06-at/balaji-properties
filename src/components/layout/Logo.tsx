@@ -35,13 +35,8 @@ export function Logo({ className, tone = 'dark' }: LogoProps) {
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-<<<<<<< HEAD
             'font-display text-[1.35rem] font-semibold tracking-[0.08em]',
             tone === 'dark' ? 'text-brick' : 'text-ivory',
-=======
-            'font-display text-[1.35rem] tracking-[0.08em]',
-            tone === 'dark' ? 'text-ink' : 'text-ivory',
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
           )}
         >
           BALAJI
