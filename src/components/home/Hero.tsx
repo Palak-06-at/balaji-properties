@@ -17,11 +17,7 @@ export function Hero() {
       <div className="shell grid gap-10 pb-12 pt-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch lg:gap-14 lg:pb-0 lg:pt-0">
         <div className="flex flex-col justify-center lg:py-24">
           <div className="flex items-start gap-3">
-<<<<<<< HEAD
             <span className="mt-2 h-px w-8 shrink-0 bg-brick" aria-hidden="true" />
-=======
-            <span className="mt-2 h-px w-8 shrink-0 bg-sand" aria-hidden="true" />
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
             <p className="eyebrow text-[10px] leading-relaxed tracking-[0.2em]">
               {site.serviceAreas.map((area, index) => (
                 <span key={area}>

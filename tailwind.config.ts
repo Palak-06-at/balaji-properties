@@ -18,10 +18,7 @@ export default {
         ink: '#232220',
         graphite: '#3B3A36',
         muted: '#6F6A61',
-<<<<<<< HEAD
         brick: '#B0241C',
-=======
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
         line: '#E4DACA',
       },
       fontFamily: {

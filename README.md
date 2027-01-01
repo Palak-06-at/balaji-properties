@@ -25,20 +25,12 @@ src/
     site.ts          business details (phone, WhatsApp, email, hours, address, map)
     properties.ts    sample listings, budget bands, filtering
     localities.ts    the four localities and their copy
-<<<<<<< HEAD
     leads.ts         form validation and the WhatsApp lead handoff
-=======
-    leads.ts         form validation, duplicate guard, submission
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
     supabase.ts      leads table access, admin sign-in
   components/
     ui/              Button, Field/Input/Select/Textarea, Badge, SectionHeading
     layout/          Navbar, Footer, SiteLayout, Logo
-<<<<<<< HEAD
     home/            Hero, SearchCard, FeaturedProperties, Localities, Sell, About, Contact
-=======
-    home/            Hero, SearchCard, FeaturedProperties, Localities, Sell, About, Testimonials, Contact
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
     property/        PropertyCard
     leads/           LeadModalProvider, LeadForm, SellForm, WhatsAppButton
     seo/             RouteMeta (titles, descriptions, canonical, JSON-LD)
@@ -56,7 +48,6 @@ docs/                setup guides and the placeholder list
 Everything the business must confirm lives in one file: **`src/lib/site.ts`**.
 
 ```ts
-<<<<<<< HEAD
 phone:    { display: '+91 98991 88264', href: 'tel:+919899188264', placeholder: false },
 whatsapp: { display: '+91 98991 88264', number: '919899188264', placeholder: false },
 email:    { display: 'hello@example.com', placeholder: true },
@@ -70,16 +61,6 @@ map:      { embedUrl: '', placeholder: true },
 The address is printed from those parts by `addressLines`, so filling the
 landmark and pin code is two edits and nothing else.
 
-=======
-phone:    { display: '+91 ...', href: 'tel:+91...', placeholder: true },
-whatsapp: { display: '+91 ...', number: '91...', placeholder: true },
-email:    { display: '...', placeholder: true },
-hours:    { display: '...', placeholder: true },
-address:  { lines: ['...', '...'], placeholder: true },
-map:      { embedUrl: '', placeholder: true },
-```
-
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
 Set the real value and change `placeholder` to `false`. That single flag drives
 the "(placeholder)" labels, and the WhatsApp buttons start opening WhatsApp
 instead of falling back to the enquiry form.
@@ -193,7 +174,6 @@ testimonials, and every sample listing is labelled.
 - Fonts are self-hosted, images lazy-load, and the whole site is one small JS
   bundle (about 105KB gzipped) plus CSS.
 - `prefers-reduced-motion` is respected.
-<<<<<<< HEAD
 
 ## Deploying
 
@@ -215,5 +195,3 @@ Vercel add a rewrite of `/(.*)` to `/index.html`; on GitHub Pages copy
 Free hosts that work as it stands: Netlify (drag `dist` onto app.netlify.com/drop),
 Cloudflare Pages, Vercel. A custom domain is optional; every host gives a free
 subdomain, which is enough for a Google Business Profile.
-=======
->>>>>>> b3197578ca2ec384a5a5688467a88b2f0661fc8d
